@@ -170,7 +170,10 @@ lookdev.tscn::PackedScene::-1::1795616911::0::1::::<><><>0<>0<><>::res://scenes/
 main.gd::GDScript::4574465622586815970::1795614845::0::1::::<>Node2D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1795614845::0::1::::<><><>0<>0<><>::res://scenes/main.gd
 main.tscn.gd::GDScript::4282404363816971102::1795614430::0::1::::<>Node2D<><>0<>0<><>::
-::res://scenes/gyms/::1795627081
+::res://scenes/gyms/::1795627206
+gear_gym.gd::GDScript::2029226404604016666::1795627195::0::1::::<>Node2D<><>0<>0<><>::
+gear_gym.tscn::PackedScene::-1::1795627195::0::1::::<><><>0<>0<><>::res://scenes/gyms/gear_gym.gd
+gear_player.gd::GDScript::6185434661967505464::1795627224::0::1::::<>Node2D<><>0<>0<><>::
 hook_gym.gd::GDScript::2873360264274729217::1795627117::0::1::::<>Node2D<><>0<>0<><>::
 hook_gym.tscn::PackedScene::-1::1795627051::0::1::::<><><>0<>0<><>::res://scenes/gyms/hook_gym.gd
 hook_player.gd::GDScript::1471507609663109387::1795627161::0::1::::<>Node2D<><>0<>0<><>::
