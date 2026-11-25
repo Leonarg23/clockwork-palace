@@ -51,9 +51,56 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 - failure: death returns to the last checkpoint without losing progress or tools.
 
 ## Mechanic specs
-<!-- ### M01 — Name
-what · why (pillar) · controls · rules · parameters (in data files) ·
-acceptance criteria · "feel" (targets) · research: research/mech-M01.md -->
+### M02 — Rewind (world-only)
+- hypothesis: player holds rewind; the world rewinds ~2 s while the player stays — pillar: Time is a tool · controls: Tab, rewind button, hold+Tab
+- rules: rewind applies to transforms of the world; 0 for player; charges 3, 0.75 s each
+- parameters (data/mech/rewind.tres): duration 2.0, charge 0.75
+- feel: dust flash, duration 1 s
+- acceptance: die, press rewind, enemies back to death state ≤0.1 s
+- research: research/mech-M02.md
+
+### M03 — Key
+- hypothesis: player winds before attack — a puzzle, not a button mash — pillar: Enemies are puzzles
+- controls: E — wind, S — attack; the swing only attacks from the wind
+- parameters (data/mech/key.tres): swing 0.15, wind 0.2
+- feel: attack ~120 ms, wind sound cue
+- acceptance: attack without wind is impossible
+- research: research/mech-M03.md
+
+### M04 — Hook
+- hypothesis: the player pulls meshes toward the world, opens vertical routes — pillar: A palace split in two
+- parameters (data/mech/hook.tres): length 3.5, speed 0.5
+- acceptance: pull from 3 m to 3.5 m range, climb
+
+### M05 — Gear
+- hypothesis: carry the gear and use as the third attack — pillar: Enemies are puzzles
+- rules: pick up gear from defeated gears, carry only one
+
+### M06 — Enemy rules
+- hypothesis: each enemy has one readable rule, one exploitable weakness — pillar: Enemies are puzzles
+- acceptance: 6–8 types, each with one rule visible in a gym
+
+### M07 — Trap
+- hypothesis: plant traps, lure enemies — pillar: Time is a tool
+- rules: 1 trap at a time, placed on the ground, triggers on touch
+
+### M08 — Checkpoints
+- hypothesis: safe respawn points without loss — pillar: Time is a tool
+- acceptance: one per 5 min of gameplay, no loss of progress or tools
+
+### M10 — Boss
+- hypothesis: the great clock is a machine puzzle — pillar: Time is a tool
+- rules: 1 boss, health 3
+
+### M11 — Surgical rewind
+- hypothesis: rewind one object instead of the world — pillar: Time is a tool · signature hook
+
+### M12 — Trophy mechanisms
+- hypothesis: a solved enemy yields its mechanism as a tool — pillar: Enemies are puzzles · signature hook
+
+### M01 — Movement
+- controls: keyboard + gamepad, coyote time, jump buffer, ledge grab
+- research: (movement in phase 6 mechanics, M01)
 
 ## Changelog
 | date | what | why |
