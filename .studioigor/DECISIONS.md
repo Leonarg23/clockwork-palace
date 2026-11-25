@@ -17,3 +17,4 @@ decision is not deleted: a new line says "replaces #N".
 | 9 | 2026-11-25 | 4 | user saw the project running | — | user | agent ran the game headless and captured frames; user wants to open it |
 | 10 | 2026-11-25 | 5 | asset strategy (agreed): mechanics by generate_image (hero, camel, enemies, key/gear), environment Kenney 2D (user), UI procedural, no 3D. | — | user | user chose 'Себе + Kenney (Рекомендовано)' |
 | 11 | 2026-11-25 | 5 | lookdev approved: arch band, divider, distinct silhouettes, brass accent | — | user | user pressed Send on the look-dev board |
+| 12 | 2026-11-26 | 7 | slice question: newcomer told nothing plays through with no help within ~3 min | — | agent | metroidvania genre, demo scale; meets genres seconds-to-minutes |

@@ -1,11 +1,11 @@
 # studioigor — Clockwork Palace
 
 PROJECT: Clockwork Palace
-PHASE: 6 — Mechanics
-UPDATED: 2026-11-25 19:38
+PHASE: 7 — Vertical slice
+UPDATED: 2026-11-26 00:19
 
 ## Now
-user plays and verdicts (references/mechanics.md, §10)
+vertical slice: menu + level with M01, M02, M08
 
 ## Open questions
 - none
@@ -18,3 +18,4 @@ user plays and verdicts (references/mechanics.md, §10)
 | 2026-11-25 17:29 | 5 — Assets and look-dev | phase 5 lookdev captures built | user approves the look-dev: 'this is how the game will look' |
 | 2026-11-25 19:38 | 6 — Mechanics | phase 6: research + mechanic specs written | gyms built (scenes/gyms), self-checks + user plays |
 | 2026-11-25 19:38 | 6 — Mechanics | phase 6: gym scenes under scenes/gyms, mechanical self-checks (R restarts, T slow motion) | user plays and verdicts (references/mechanics.md, §10) |
+| 2026-11-26 00:19 | 7 — Vertical slice | phase 7 slice started | vertical slice: menu + level with M01, M02, M08 |
