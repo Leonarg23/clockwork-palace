@@ -13,3 +13,4 @@ decision is not deleted: a new line says "replaces #N".
 | 5 | 2026-11-25 | 2 | style locked: 'Bleached brass at dusk' - bleached sand + umber, brass-only saturation, hard dusk shafts, ornament bands, huge palace | — | user | user chose the mix and pressed lock on the board |
 | 6 | 2026-11-25 | 3 | platforms: PC (Windows), keyboard + gamepad | — | user | user answered PC in the idea interview |
 | 7 | 2026-11-25 | 3 | engine: Godot 4.7.2 (windows), keyboard + gamepad | — | user | user chose the first option (Godot 4.7.2) |
+| 8 | 2026-11-25 | 4 | platforms: PC (Windows), keyboard + gamepad | — | user | user answered PC in the idea interview |
