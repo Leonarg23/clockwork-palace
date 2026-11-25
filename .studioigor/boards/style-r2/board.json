@@ -1,0 +1,246 @@
+{
+  "title": "Style - round 2",
+  "subtitle": "Clockwork Palace: variations of the liked mix",
+  "question": "Which variation? Like images, write what to take",
+  "mode": "single",
+  "options": [
+    {
+      "id": "bleached-brass",
+      "title": "Bleached brass",
+      "text": "Rule: brass is the only saturated material; everything else is bleached sand and bone. Mood: dry heat, faded glory, craft surviving ruin. Shape: long horizontals, round gears, thin arches. Color: bleached sand dominant, bone secondary, brass accent, one teal reserved for time magic.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "palette",
+        "warm",
+        "limited"
+      ],
+      "pros": [
+        "the liked sand palette with the liked brass craft",
+        "cheap and coherent"
+      ],
+      "cons": [
+        "risks washing out in bright scenes"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\bleached-brass\\local-2978ed23.jpg",
+          "caption": "bleached ground and haze: the dominant value",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\bleached-brass\\local-c7741b2d.jpg",
+          "caption": "simple shapes, strong value contrast",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\bleached-brass\\local-ce344194.jpg",
+          "caption": "gold craft against pale stone",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\bleached-brass\\local-c992a548.jpg",
+          "caption": "brass gear macro: the accent material",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\bleached-brass\\wikimedia-a7190a8a.jpg",
+          "caption": "eroded sandstone forms: silhouette language for the ruined half",
+          "source": "https://commons.wikimedia.org/wiki/File:Mount_Airakty._Kazakhstan,_Mangistau._November_2024.jpg",
+          "credit": "Astrobond",
+          "license": "CC BY-SA 4.0",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "dusk-mechanism",
+      "title": "Dusk mechanism",
+      "text": "Rule: two light sources only - a low sun through dust and the warm glow of mechanisms; shadows are long and hard. Mood: the last hour before night, melancholy, quiet. Shape: long shadows, tall arches, gear silhouettes. Color: amber sun, umber shadow, brass highlight, cold teal only in the wizard's half.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "light",
+        "dusk",
+        "high-contrast"
+      ],
+      "pros": [
+        "light is 80% of the look",
+        "one strong idea carries the whole game"
+      ],
+      "cons": [
+        "dark scenes need careful readability"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\dusk-mechanism\\local-d5b6edd9.jpg",
+          "caption": "one warm light source in a dark interior",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\dusk-mechanism\\local-5384f9f8.jpg",
+          "caption": "rim light separates the hero from the background",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\dusk-mechanism\\local-a4dbe240.jpg",
+          "caption": "soft fog between parallax planes",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\dusk-mechanism\\wikimedia-10da5155.jpg",
+          "caption": "hard shadow and light shaft as composition",
+          "source": "https://commons.wikimedia.org/wiki/File:Winkles%27s_architectural_and_picturesque_illustrations_of_the_cathedral_churches_of_England_and_Wales_(1836)_(14803770823).jpg",
+          "credit": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\dusk-mechanism\\wikimedia-d60b05b9.jpg",
+          "caption": "one window, one beam, the rest dark",
+          "source": "https://commons.wikimedia.org/wiki/File:Handbook_to_the_Cathedral_Church_of_St._Peter,_York;_being_notes_on_the_architecture,_stained_glass,_shields_and_monuments_(1895)_(14596205368).jpg",
+          "credit": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "flat-miniature",
+      "title": "Flat miniature",
+      "text": "Rule: every wall is a pattern and every character is a flat cut-out; depth comes from stacking planes, not perspective. Mood: ceremonial, jewel-like, a story read from a book. Shape: ornamental bands, curved arches, no soft blobs. Color: lapis, gold leaf, turquoise, madder red on paper cream.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "flat",
+        "ornament",
+        "pattern"
+      ],
+      "pros": [
+        "instantly unique",
+        "the Persian setting is in the name"
+      ],
+      "cons": [
+        "ornate backgrounds can swallow enemies",
+        "animation is expensive"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\flat-miniature\\local-f5eabbb6.jpg",
+          "caption": "2D side view with Persian motifs",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\flat-miniature\\local-837b0a5b.jpg",
+          "caption": "clockwork ornament as a motif",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\flat-miniature\\openverse-6ad1469c.jpg",
+          "caption": "tile field: pattern density and rhythm",
+          "source": "https://www.flickr.com/photos/94852245@N00/2098236949",
+          "credit": "seier+seier",
+          "license": "CC BY 2.0",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\flat-miniature\\openverse-29461b31.jpg",
+          "caption": "lattice window: flat pattern with light behind",
+          "source": "https://www.flickr.com/photos/94852245@N00/2078287373",
+          "credit": "seier+seier",
+          "license": "CC BY 2.0",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "small-hero",
+      "title": "Small hero, huge palace",
+      "text": "Rule: architecture is always bigger than the hero; the camera shows at least three depth planes and one enormous structure. Mood: awe and insignificance, then mastery as the palace becomes readable. Shape: giant arches, gear walls, tiny human silhouette. Color: bleached sand and umber, brass accents, teal reserved.",
+      "palette": [],
+      "tags": [
+        "2D",
+        "scale",
+        "depth",
+        "parallax"
+      ],
+      "pros": [
+        "scale sells the palace",
+        "cheap with layered parallax"
+      ],
+      "cons": [
+        "the hero can get lost",
+        "needs strong rim light"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\small-hero\\local-d4c7bfb1.jpg",
+          "caption": "tiny figure in a huge warm landscape",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\small-hero\\local-3bd05208.jpg",
+          "caption": "wide ornate hall as a background band",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\small-hero\\local-c4f05528.jpg",
+          "caption": "ruin value range for the broken half",
+          "source": "",
+          "credit": "",
+          "license": "",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\small-hero\\wikimedia-1c0f15c0.jpg",
+          "caption": "enormous dome interior; the hero would be a speck",
+          "source": "https://commons.wikimedia.org/wiki/File:Mezquita_Shah,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_71-73_HDR.jpg",
+          "credit": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\small-hero\\wikimedia-ebb7748e.jpg",
+          "caption": "arch scale and repetition",
+          "source": "https://commons.wikimedia.org/wiki/File:Mezquita_Shah,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_64.jpg",
+          "credit": "Diego Delso",
+          "license": "CC BY-SA 4.0",
+          "generated": false
+        }
+      ]
+    }
+  ]
+}

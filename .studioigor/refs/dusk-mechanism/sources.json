@@ -1,0 +1,95 @@
+{
+  "title": "Dusk mechanism",
+  "text": "Rule: two light sources only - a low sun through dust and the warm glow of mechanisms; shadows are long and hard. Mood: the last hour before night, melancholy, quiet. Shape: long shadows, tall arches, gear silhouettes. Color: amber sun, umber shadow, brass highlight, cold teal only in the wizard's half.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "light",
+    "dusk",
+    "high-contrast"
+  ],
+  "items": [
+    {
+      "file": "local-d5b6edd9.jpg",
+      "url": "",
+      "page": "",
+      "title": "steam-d5b6edd9",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "one warm light source in a dark interior",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "d5b6edd94e77ba6db31c44d8a3c09d807ab27751"
+    },
+    {
+      "file": "local-5384f9f8.jpg",
+      "url": "",
+      "page": "",
+      "title": "steam-5384f9f8",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "rim light separates the hero from the background",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "5384f9f8b96a0b9934b2bc35a4058376211636d2"
+    },
+    {
+      "file": "local-a4dbe240.jpg",
+      "url": "",
+      "page": "",
+      "title": "steam-a4dbe240",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "soft fog between parallax planes",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "a4dbe240c363fe04e39a13c9bd78c88c026f3c50"
+    },
+    {
+      "file": "wikimedia-10da5155.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Winkles%27s_architectural_and_picturesque_illustrations_of_the_cathedral_churches_of_England_and_Wales_%281836%29_%2814803770823%29.jpg/1280px-Winkles%27s_architectural_and_picturesque_illustrations_of_the_cathedral_churches_of_England_and_Wales_%281836%29_%2814803770823%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Winkles%27s_architectural_and_picturesque_illustrations_of_the_cathedral_churches_of_England_and_Wales_(1836)_(14803770823).jpg",
+      "title": "Winkles's architectural and picturesque illustrations of the cathedral churches of England and Wales (1836) (14803770823)",
+      "credit": "Internet Archive Book Images",
+      "license": "No restrictions",
+      "api": "wikimedia",
+      "query": "light shaft cathedral interior",
+      "generated": false,
+      "note": "hard shadow and light shaft as composition",
+      "w": 1280,
+      "h": 1656,
+      "sha1": "10da5155865d177783d14ccbfd285421618c8542"
+    },
+    {
+      "file": "wikimedia-d60b05b9.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Handbook_to_the_Cathedral_Church_of_St._Peter%2C_York%3B_being_notes_on_the_architecture%2C_stained_glass%2C_shields_and_monuments_%281895%29_%2814596205368%29.jpg/1280px-Handbook_to_the_Cathedral_Church_of_St._Peter%2C_York%3B_being_notes_on_the_architecture%2C_stained_glass%2C_shields_and_monuments_%281895%29_%2814596205368%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Handbook_to_the_Cathedral_Church_of_St._Peter,_York;_being_notes_on_the_architecture,_stained_glass,_shields_and_monuments_(1895)_(14596205368).jpg",
+      "title": "Handbook to the Cathedral Church of St. Peter, York; being notes on the architecture, stained glass, shields and monuments (1895) (14596205368)",
+      "credit": "Internet Archive Book Images",
+      "license": "No restrictions",
+      "api": "wikimedia",
+      "query": "light shaft cathedral interior",
+      "generated": false,
+      "note": "one window, one beam, the rest dark",
+      "w": 1280,
+      "h": 879,
+      "sha1": "d60b05b95828f30534a5dc831ca2b16693bfe07f"
+    }
+  ],
+  "pros": [
+    "light is 80% of the look",
+    "one strong idea carries the whole game"
+  ],
+  "cons": [
+    "dark scenes need careful readability"
+  ]
+}

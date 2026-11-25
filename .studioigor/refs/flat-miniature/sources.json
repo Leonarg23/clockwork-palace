@@ -1,0 +1,85 @@
+{
+  "title": "Flat miniature",
+  "text": "Rule: every wall is a pattern and every character is a flat cut-out; depth comes from stacking planes, not perspective. Mood: ceremonial, jewel-like, a story read from a book. Shape: ornamental bands, curved arches, no soft blobs. Color: lapis, gold leaf, turquoise, madder red on paper cream.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "flat",
+    "ornament",
+    "pattern"
+  ],
+  "items": [
+    {
+      "file": "local-f5eabbb6.jpg",
+      "url": "",
+      "page": "",
+      "title": "steam-f5eabbb6",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "2D side view with Persian motifs",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "f5eabbb6aae6e93120adb8e481a66a509a050572"
+    },
+    {
+      "file": "local-837b0a5b.jpg",
+      "url": "",
+      "page": "",
+      "title": "openverse-837b0a5b",
+      "credit": "",
+      "license": "",
+      "api": "local",
+      "query": "",
+      "generated": false,
+      "note": "clockwork ornament as a motif",
+      "w": 500,
+      "h": 404,
+      "sha1": "837b0a5b231f6fc2d4e74cec3da995d31f3d729d"
+    },
+    {
+      "file": "openverse-6ad1469c.jpg",
+      "url": "https://live.staticflickr.com/2004/2098236949_e2915390af_b.jpg",
+      "page": "https://www.flickr.com/photos/94852245@N00/2098236949",
+      "title": "imam khomeini mosque, isfahan october 2007",
+      "credit": "seier+seier",
+      "license": "CC BY 2.0",
+      "api": "openverse",
+      "query": "Persian ornament pattern",
+      "generated": false,
+      "note": "tile field: pattern density and rhythm",
+      "w": 789,
+      "h": 1023,
+      "sha1": "6ad1469cba76a94260b1c4d58f36a35fece6f988",
+      "source": "flickr",
+      "attribution": "\"imam khomeini mosque, isfahan october 2007\" by seier+seier is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/."
+    },
+    {
+      "file": "openverse-29461b31.jpg",
+      "url": "https://live.staticflickr.com/2309/2078287373_c280241dbb_b.jpg",
+      "page": "https://www.flickr.com/photos/94852245@N00/2078287373",
+      "title": "lattice window, isfahan iran october 2007",
+      "credit": "seier+seier",
+      "license": "CC BY 2.0",
+      "api": "openverse",
+      "query": "Persian ornament pattern",
+      "generated": false,
+      "note": "lattice window: flat pattern with light behind",
+      "w": 768,
+      "h": 1024,
+      "sha1": "29461b31a3f620f33def2690f96eaee928bbfb1b",
+      "source": "flickr",
+      "attribution": "\"lattice window, isfahan iran october 2007\" by seier+seier is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/."
+    }
+  ],
+  "pros": [
+    "instantly unique",
+    "the Persian setting is in the name"
+  ],
+  "cons": [
+    "ornate backgrounds can swallow enemies",
+    "animation is expensive"
+  ]
+}
