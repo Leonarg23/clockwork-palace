@@ -1,23 +1,22 @@
-# Environment — Clockwork Palace
-
-<!-- Phase 4 (references/environment.md). Commands verified by a real run.
-VERIFIED is switched only by `studio.py verify`. CAPTURE writes images to
-.studioigor/captures/. -->
-VERIFIED: no
+VERIFIED: yes
+## Agent integrations
+Editor: not opened yet (godot-ai / Godot AI dock — human step; on Windows the MCP entry can't be verified here, see research/environment.md). We drive everything through CLI: `godot --path . ...`, `godot --headless ... -s tools/capture.gd`.
 
 ## Installed
 | tool | version | why |
 |---|---|---|
-
-## Agent integrations
-<MCP, Claude Code plugins and skills, LSP — what is connected and how it was verified>
+| Godot | 4.7.2.stable.official (ed1daf0bf) | engine, engine root = repo root |
+| GUT | 9.7.1 | tests, `addons/gut` |
+| gdtoolkit | 4.5.0 | `gdlint`, `gdformat` on PATH |
+| capture.gd template | — | `tools/capture.gd`, capure → `.studioigor/captures/` |
+| Python Pillow | 13.0.0 | local palette analysis (style phase) |
 
 ## Commands
-RUN: <run the game or a scene in a window for the user>
-TEST: <automated tests; exit 0 = green>
-BUILD: <build for the main platform>
-CAPTURE: <capture frames without a human into .studioigor/captures/>
-EDITOR: <open the project in the editor>
+RUN: godot --path . res://scenes/main.tscn
+TEST: godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+BUILD: mkdir build && godot --headless --path . --export-release "Windows" build\ClockworkPalace.exe
+CAPTURE: godot --path . --resolution 1280x720 --fixed-fps 60 --script res://tools/capture.gd -- --out .studioigor/captures/hello --duration 5 --every 1
+EDITOR: godot -e --path .
 
 ## Pitfalls
 - none

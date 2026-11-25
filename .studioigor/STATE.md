@@ -1,7 +1,7 @@
 # studioigor — Clockwork Palace
 
 PROJECT: Clockwork Palace
-PHASE: 3 — Platform and engine
+PHASE: 4 — Environment
 UPDATED: 2026-11-25 16:31
 
 ## Now

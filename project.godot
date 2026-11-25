@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Clockwork Palace"
+config/features=PackedStringArray("4.7","Forward+")
+run/main_scene="res://scenes/main.tscn"
+
+[rendering]
+environment/defaults/head_lamp_energy=2.0
+
+[autoload]
+Metrics = "*res://autoload/metrics.gd"
+
+[debug]
+gdscript/uid_cache_path="uid_cache.cfg"
