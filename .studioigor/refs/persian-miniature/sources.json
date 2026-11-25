@@ -1,0 +1,142 @@
+{
+  "title": "A Shahnameh come alive",
+  "text": "Rule: every surface is a pattern, every silhouette is flat; no perspective, layered planes like a manuscript page. Mood: ceremonial, jewel-like, slightly cruel; gold leaf and lapis. Shape: flat ornamental bands, curved Persian arches, no rounded blobs. Color: lapis blue, gold leaf, turquoise, madder red, paper cream.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "ornamental",
+    "flat",
+    "pattern"
+  ],
+  "items": [
+    {
+      "file": "steam-f5eabbb6.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2717880/299d59828395fc6b3ec37c4500c3cff739b7fb99/ss_299d59828395fc6b3ec37c4500c3cff739b7fb99.1920x1080.jpg?t=1770066280",
+      "page": "https://store.steampowered.com/app/2717880/",
+      "title": "The Rogue Prince of Persia — screenshot 1",
+      "credit": "Evil Empire",
+      "license": "© Evil Empire — moodboard only",
+      "api": "steam",
+      "query": "The Rogue Prince of Persia",
+      "generated": false,
+      "note": "2D side view with ornamental Persian motifs",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "f5eabbb6aae6e93120adb8e481a66a509a050572"
+    },
+    {
+      "file": "steam-c79eaf5e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2717880/05f158d03bac7888eb571fa1c966573fd46225ba/ss_05f158d03bac7888eb571fa1c966573fd46225ba.1920x1080.jpg?t=1770066280",
+      "page": "https://store.steampowered.com/app/2717880/",
+      "title": "The Rogue Prince of Persia — screenshot 2",
+      "credit": "Evil Empire",
+      "license": "© Evil Empire — moodboard only",
+      "api": "steam",
+      "query": "The Rogue Prince of Persia",
+      "generated": false,
+      "note": "flat layered planes, strong graphic shapes",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c79eaf5eb0417407ffb615486e2981e99ee6ba27"
+    },
+    {
+      "file": "steam-ea384401.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_f7cf5d40340dfcfc534daff63be314fdbb9e6817.1920x1080.jpg?t=1792068075",
+      "page": "https://store.steampowered.com/app/757310/",
+      "title": "Sable — screenshot 1",
+      "credit": "Shedworks",
+      "license": "© Shedworks — moodboard only",
+      "api": "steam",
+      "query": "Sable",
+      "generated": false,
+      "note": "line work and flat color over detail",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "ea3844015fa217516a6367fef24d71fe897a66b0"
+    },
+    {
+      "file": "steam-e43f05a0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_dbe1b07f58393b56c20e9ac031442e1e161fa989.1920x1080.jpg?t=1792068075",
+      "page": "https://store.steampowered.com/app/757310/",
+      "title": "Sable — screenshot 2",
+      "credit": "Shedworks",
+      "license": "© Shedworks — moodboard only",
+      "api": "steam",
+      "query": "Sable",
+      "generated": false,
+      "note": "desert palette with a single accent",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "e43f05a0d3055377cca028a2ae33004f4dfea14a"
+    },
+    {
+      "file": "wikimedia-24b053fb.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Persian_miniature_-_A_battle_scene.png/1280px-Persian_miniature_-_A_battle_scene.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Persian_miniature_-_A_battle_scene.png",
+      "title": "Folio from a Shahnama [?] (Book of kings) by Firdawsi (d.1020); Battle scene",
+      "credit": "Mahmud Musawwir",
+      "license": "CC BY-SA 4.0",
+      "api": "wikimedia",
+      "query": "Persian miniature Shahnameh",
+      "generated": false,
+      "note": "manuscript folio: composition, borders, gold leaf",
+      "w": 1280,
+      "h": 1943,
+      "sha1": "24b053fb82a3118c1df822bea63f770f00cff8a2"
+    },
+    {
+      "file": "wikimedia-6a30864e.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/A_Sultan_and_His_Court_Persian_miniature_from_Shahnameh_%28Book_of_Kings%29_by_Ferdowsi_Around_1330_Topkapi_museum%2C_Istanbul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Sultan_and_His_Court_Persian_miniature_from_Shahnameh_(Book_of_Kings)_by_Ferdowsi_Around_1330_Topkapi_museum,_Istanbul.jpg",
+      "title": "A Sultan and His Court Persian miniature from Shahnameh (Book of Kings) by Ferdowsi Around 1330 Topkapi museum, Istanbul",
+      "credit": "14th century",
+      "license": "Public domain",
+      "api": "wikimedia",
+      "query": "Persian miniature Shahnameh",
+      "generated": false,
+      "note": "court scene: how to stage characters in a flat plane",
+      "w": 1260,
+      "h": 968,
+      "sha1": "6a30864ed6d4f100f404872c313dfe1701a16a6f"
+    },
+    {
+      "file": "wikimedia-6e1e0088.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gurdiyah_gives_Khusraw_an_equestrian_cat_%28Shahnameh_manuscript%2C_c._1648%29.jpg/1280px-Gurdiyah_gives_Khusraw_an_equestrian_cat_%28Shahnameh_manuscript%2C_c._1648%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Gurdiyah_gives_Khusraw_an_equestrian_cat_(Shahnameh_manuscript,_c._1648).jpg",
+      "title": "Gurdiyah gives Khusraw an equestrian cat (Shahnameh manuscript, c. 1648)",
+      "credit": "Attributed to Muhammad Yusuf (17th century)",
+      "license": "Public domain",
+      "api": "wikimedia",
+      "query": "Persian miniature Shahnameh",
+      "generated": false,
+      "note": "equestrian figure: silhouette and ornament together",
+      "w": 1280,
+      "h": 2059,
+      "sha1": "6e1e00884781a8b7c9d5d97731ddb7d89e4fd3f4"
+    },
+    {
+      "file": "openverse-b864fea4.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Persian_Miniature_Paintings_Wellcome_L0045218.jpg",
+      "page": "https://commons.wikimedia.org/w/index.php?curid=36119137",
+      "title": "<div class='fn'> Persian Miniature Paintings</div>",
+      "credit": "wikimedia",
+      "license": "CC BY 4.0",
+      "api": "openverse",
+      "query": "Persian miniature painting",
+      "generated": false,
+      "note": "dense pattern inventory for walls and props",
+      "w": 2656,
+      "h": 3732,
+      "sha1": "b864fea489ae7d01121a762dfa705328ee705038",
+      "source": "wikimedia",
+      "attribution": "\"<div class='fn'> Persian Miniature Paintings</div>\" is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    }
+  ],
+  "pros": [
+    "instantly unique, the palace setting is in the name"
+  ],
+  "cons": [
+    "patterns are expensive to animate",
+    "readability of enemies on ornate backgrounds"
+  ]
+}

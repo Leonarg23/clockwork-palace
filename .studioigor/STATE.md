@@ -2,10 +2,10 @@
 
 PROJECT: Clockwork Palace
 PHASE: 2 — Style
-UPDATED: 2026-11-25
+UPDATED: 2026-11-25 16:21
 
 ## Now
-Project created. Next: phase 1, the idea interview.
+user picks a direction on the board
 
 ## Open questions
 - none
@@ -13,3 +13,4 @@ Project created. Next: phase 1, the idea interview.
 ## Session log
 | date | phase | done | next |
 |---|---|---|---|
+| 2026-11-25 16:21 | 2 — Style | phase 2 style round 1: 4 directions on the board, waiting for the user's pick | user picks a direction on the board |

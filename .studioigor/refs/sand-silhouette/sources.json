@@ -1,0 +1,121 @@
+{
+  "title": "Sand and silhouette",
+  "text": "Rule: the hero and enemies are dark cut-outs against a hazy glowing sky; the world is a puppet theatre. Mood: lonely heat, dust, a story told at dusk. Shape: strong readable silhouettes, layered dunes and arches, minimal interior detail. Color: bleached sand, burnt orange sun, deep brown foreground, one cool shadow tone.",
+  "palette": [],
+  "tags": [
+    "2D",
+    "silhouette",
+    "limited-palette",
+    "cheap"
+  ],
+  "items": [
+    {
+      "file": "steam-c617379b.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261570/ss_c617379b9d195eed0342f3ecf86898513e702b96.1920x1080.jpg?t=1667504148",
+      "page": "https://store.steampowered.com/app/261570/",
+      "title": "Ori and the Blind Forest — screenshot 1",
+      "credit": "Moon Studios GmbH",
+      "license": "© Moon Studios GmbH — moodboard only",
+      "api": "steam",
+      "query": "Ori and the Blind Forest",
+      "generated": false,
+      "note": "glowing background, dark foreground; silhouette readability",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c617379b9d195eed0342f3ecf86898513e702b96"
+    },
+    {
+      "file": "steam-a4dbe240.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261570/ss_a4dbe240c363fe04e39a13c9bd78c88c026f3c50.1920x1080.jpg?t=1667504148",
+      "page": "https://store.steampowered.com/app/261570/",
+      "title": "Ori and the Blind Forest — screenshot 2",
+      "credit": "Moon Studios GmbH",
+      "license": "© Moon Studios GmbH — moodboard only",
+      "api": "steam",
+      "query": "Ori and the Blind Forest",
+      "generated": false,
+      "note": "layered depth with soft fog between planes",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "a4dbe240c363fe04e39a13c9bd78c88c026f3c50"
+    },
+    {
+      "file": "steam-d4c7bfb1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/638230/ss_d4c7bfb15df749b78b6957320a4a23d71d531858.1920x1080.jpg?t=1729099361",
+      "page": "https://store.steampowered.com/app/638230/",
+      "title": "Journey — screenshot 1",
+      "credit": "thatgamecompany",
+      "license": "© thatgamecompany — moodboard only",
+      "api": "steam",
+      "query": "Journey",
+      "generated": false,
+      "note": "tiny figure in a huge warm landscape",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "d4c7bfb15df749b78b6957320a4a23d71d531858"
+    },
+    {
+      "file": "steam-c7741b2d.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/638230/ss_c7741b2d22bdd5e5765816c9ef1b1e675616ce81.1920x1080.jpg?t=1729099361",
+      "page": "https://store.steampowered.com/app/638230/",
+      "title": "Journey — screenshot 2",
+      "credit": "thatgamecompany",
+      "license": "© thatgamecompany — moodboard only",
+      "api": "steam",
+      "query": "Journey",
+      "generated": false,
+      "note": "sand and cloth: simple shapes, strong value contrast",
+      "w": 1920,
+      "h": 1080,
+      "sha1": "c7741b2d22bdd5e5765816c9ef1b1e675616ce81"
+    },
+    {
+      "file": "wikimedia-fee1a1dc.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Above_Moroccan_Dunes.jpg/1280px-Above_Moroccan_Dunes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Above_Moroccan_Dunes.jpg",
+      "title": "Above Moroccan Dunes",
+      "credit": "Patricia Ilizaliturri",
+      "license": "CC BY-SA 4.0",
+      "api": "wikimedia",
+      "query": "camel caravan desert sunset",
+      "generated": false,
+      "note": "dune ridges as parallax bands",
+      "w": 1280,
+      "h": 960,
+      "sha1": "fee1a1dccab24c7f1d7e8fc2791efa9ef19165bc"
+    },
+    {
+      "file": "wikimedia-2978ed23.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/ET_Afar_asv2018-01_img08_Lake_Karum_area.jpg/1280px-ET_Afar_asv2018-01_img08_Lake_Karum_area.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:ET_Afar_asv2018-01_img08_Lake_Karum_area.jpg",
+      "title": "ET Afar asv2018-01 img08 Lake Karum area",
+      "credit": "A.Savin",
+      "license": "FAL",
+      "api": "wikimedia",
+      "query": "camel caravan desert sunset",
+      "generated": false,
+      "note": "bleached ground and haze; the palette of the ruined half",
+      "w": 1280,
+      "h": 640,
+      "sha1": "2978ed23f6544cb676165b1f4bc346bda76a611f"
+    }
+  ],
+  "pros": [
+    "cheapest strong option: silhouettes and gradients, procedural 2D friendly"
+  ],
+  "cons": [
+    "weak at showing mechanism detail, the core hook may disappear"
+  ],
+  "dropped": [
+    {
+      "file": "openverse-04e3e3ae.jpg",
+      "url": "https://live.staticflickr.com/8281/7881867606_f674cd34a3_b.jpg",
+      "sha1": "04e3e3ae1a18b02839e37ca65eaa98302e94ff3e"
+    },
+    {
+      "file": "openverse-3b5afd19.jpg",
+      "url": "https://live.staticflickr.com/8422/7881867156_73936a4002_b.jpg",
+      "sha1": "3b5afd192a83c346779a6a981c0258d62d4891bd"
+    }
+  ]
+}
