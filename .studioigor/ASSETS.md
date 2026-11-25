@@ -17,5 +17,11 @@ One line per asset.
 ## Colors used in assets
 From ART_BIBLE: `#2b1d13` (dominant, use in hero), `#d8c39b` (secondary), `#8b6b46`, `#4a3828`, `#c99a4e` (mechanisms, brass), `#2f6f6a` (time magic).
 
+## Licenses and credits
+| Kenney.nl | free (CC0), from kenney.nl/assets/scribble-platformer-expansion, scribble-platformer? No - used: scribble-platformer-expansion (14 KB), mini-characters, city-kit-roads zips. Broken attempts documented in research/assets.md. | all packs are from Kenney, one family. |
+| VRoid Studio | — | not used yet. |
+| Image generation | unavailable (no balance). | - |
+
 ## Look-dev
-Packs for the board: lookdev scene builds on `scenes/lookdev.tscn` + `tools/capture.gd` → `.studioigor/captures/lookdev/`.
+- Captured: `.studioigor/captures/lookdev/frame_000.png` (+board `.studioigor/boards/lookdev`).
+- Scene: `scenes/lookdev.gd` draws palette swatches as "boxes of architecture": sky band, arch row (3 arches of different widths), divider band, ruin vs prosperity halves.
