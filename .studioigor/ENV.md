@@ -12,7 +12,7 @@ Editor: not opened yet (godot-ai / Godot AI dock — human step; on Windows the 
 | Python Pillow | 13.0.0 | local palette analysis (style phase) |
 
 ## Commands
-RUN: godot --path . res://scenes/main.tscn
+RUN: godot --path . res://scenes/level_01.tscn
 TEST: godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 BUILD: mkdir build && godot --headless --path . --export-release "Windows" build\ClockworkPalace.exe
 CAPTURE: godot --path . --resolution 1280x720 --fixed-fps 60 --script res://tools/capture.gd -- --out .studioigor/captures/hello --duration 5 --every 1
