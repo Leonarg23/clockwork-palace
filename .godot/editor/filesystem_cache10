@@ -170,7 +170,9 @@ lookdev.tscn::PackedScene::-1::1795616911::0::1::::<><><>0<>0<><>::res://scenes/
 main.gd::GDScript::4574465622586815970::1795614845::0::1::::<>Node2D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1795614845::0::1::::<><><>0<>0<><>::res://scenes/main.gd
 main.tscn.gd::GDScript::4282404363816971102::1795614430::0::1::::<>Node2D<><>0<>0<><>::
-::res://scenes/gyms/::1795627475
+::res://scenes/gyms/::1795627558
+boss_gym.gd::GDScript::5461565238213572109::1795627579::0::1::::<>Node2D<><>0<>0<><>::
+boss_gym.tscn::PackedScene::-1::1795627558::0::1::::<><><>0<>0<><>::res://scenes/gyms/boss_gym.gd
 checkpoint_gym.gd::GDScript::6245391365096902166::1795627506::0::1::::<>Node2D<><>0<>0<><>::
 checkpoint_gym.tscn::PackedScene::-1::1795627456::0::1::::<><><>0<>0<><>::res://scenes/gyms/checkpoint_gym.gd
 enemy_a.gd::GDScript::8573575863833256628::1795627252::0::1::::<>Node2D<><>0<>0<><>::
