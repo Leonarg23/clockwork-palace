@@ -170,7 +170,10 @@ lookdev.tscn::PackedScene::-1::1795616911::0::1::::<><><>0<>0<><>::res://scenes/
 main.gd::GDScript::4574465622586815970::1795614845::0::1::::<>Node2D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1795614845::0::1::::<><><>0<>0<><>::res://scenes/main.gd
 main.tscn.gd::GDScript::4282404363816971102::1795614430::0::1::::<>Node2D<><>0<>0<><>::
-::res://scenes/gyms/::1795627206
+::res://scenes/gyms/::1795627252
+enemy_a.gd::GDScript::8573575863833256628::1795627252::0::1::::<>Node2D<><>0<>0<><>::
+enemy_gym.gd::GDScript::7275323880899603946::1795627263::0::1::::<>Node2D<><>0<>0<><>::
+enemy_gym.tscn::PackedScene::-1::1795627252::0::1::::<><><>0<>0<><>::res://scenes/gyms/enemy_gym.gd
 gear_gym.gd::GDScript::2029226404604016666::1795627195::0::1::::<>Node2D<><>0<>0<><>::
 gear_gym.tscn::PackedScene::-1::1795627195::0::1::::<><><>0<>0<><>::res://scenes/gyms/gear_gym.gd
 gear_player.gd::GDScript::6185434661967505464::1795627224::0::1::::<>Node2D<><>0<>0<><>::
