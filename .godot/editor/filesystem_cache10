@@ -170,7 +170,7 @@ lookdev.tscn::PackedScene::-1::1795616911::0::1::::<><><>0<>0<><>::res://scenes/
 main.gd::GDScript::4574465622586815970::1795614845::0::1::::<>Node2D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1795614845::0::1::::<><><>0<>0<><>::res://scenes/main.gd
 main.tscn.gd::GDScript::4282404363816971102::1795614430::0::1::::<>Node2D<><>0<>0<><>::
-::res://scenes/gyms/::1795627671
+::res://scenes/gyms/::1795627735
 boss_gym.gd::GDScript::5461565238213572109::1795627579::0::1::::<>Node2D<><>0<>0<><>::
 boss_gym.tscn::PackedScene::-1::1795627558::0::1::::<><><>0<>0<><>::res://scenes/gyms/boss_gym.gd
 checkpoint_gym.gd::GDScript::6245391365096902166::1795627506::0::1::::<>Node2D<><>0<>0<><>::
@@ -194,6 +194,8 @@ surgical_rewind_gym.gd::GDScript::4020366667916498633::1795627698::0::1::::<>Nod
 surgical_rewind_gym.tscn::PackedScene::-1::1795627671::0::1::::<><><>0<>0<><>::res://scenes/gyms/surgical_rewind_gym.gd
 trap_gym.gd::GDScript::8366661378753304457::1795627414::0::1::::<>Node2D<><>0<>0<><>::
 trap_gym.tscn::PackedScene::-1::1795627414::0::1::::<><><>0<>0<><>::res://scenes/gyms/trap_gym.gd
+trophy_mech_gym.gd::GDScript::5245283903279117055::1795627735::0::1::::<>Node2D<><>0<>0<><>::
+trophy_mech_gym.tscn::PackedScene::-1::1795627735::0::1::::<><><>0<>0<><>::res://scenes/gyms/trophy_mech_gym.gd
 ::res://tests/::1795614462
 test_smoke.gd::GDScript::3882658122462445252::1795614532::0::1::::<>Node<><>0<>0<><>::
 ::res://tools/::1795627009
