@@ -1,7 +1,7 @@
 # studioigor — Clockwork Palace
 
 PROJECT: Clockwork Palace
-PHASE: 1 — Idea
+PHASE: 2 — Style
 UPDATED: 2026-11-25
 
 ## Now
