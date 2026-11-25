@@ -1,5 +1,6 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1795614874
+::res://::1795616828
+.mcp.json::JSON::-1::1795616332::0::1::::<><><>0<>0<><>::
 CLAUDE.md::TextFile::-1::1795610413::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1795614874::0::1::::<><><>0<>0<><>::
 ::res://addons/::1795614258
@@ -155,9 +156,16 @@ red.png::CompressedTexture2D::2443263267725858415::1783580652::1795614462::1::::
 Script.svg::CompressedTexture2D::4817060143842260657::1783580652::1795614462::1::::<><><>0<>0<>3bf5139f8dfabcb7b156346c8559c7dc<>res://.godot/imported/Script.svg-34c66aae9c985e3e0470426acbbcda04.ctex::
 VSplitContainer.svg::CompressedTexture2D::2887385407422649463::1783580652::1795614462::1::::<><><>0<>0<>e0beaacb3020560e40771dab52414040<>res://.godot/imported/VSplitContainer.svg-6cec29fefa7e65d6ff7c2fdb9a1bb9ab.ctex::
 yellow.png::CompressedTexture2D::1043265824178416429::1783580652::1795614462::1::::<><><>0<>0<>e1c5049147dc1aeb62405fc086032860<>res://.godot/imported/yellow.png-b3cf3d463958a169d909273d3d742052.ctex::
+::res://art/::1795616828
+::res://art/_downloads/::1795616872
+::res://art/_downloads/city-kit-roads/::1795616872
+::res://art/_downloads/mini-characters/::1795616871
+::res://art/_downloads/scribble-platformer-expansion/::1795616870
 ::res://autoload/::1795614462
 metrics.gd::GDScript::242487404693476511::1795614440::0::1::::<>Node<><>0<>0<><>::
-::res://scenes/::1795614584
+::res://scenes/::1795616911
+lookdev.gd::GDScript::4330496094985576858::1795616911::0::1::::<>Node2D<><>0<>0<><>::
+lookdev.tscn::PackedScene::-1::1795616911::0::1::::<><><>0<>0<><>::res://scenes/lookdev.gd
 main.gd::GDScript::4574465622586815970::1795614845::0::1::::<>Node2D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1795614845::0::1::::<><><>0<>0<><>::res://scenes/main.gd
 main.tscn.gd::GDScript::4282404363816971102::1795614430::0::1::::<>Node2D<><>0<>0<><>::

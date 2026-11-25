@@ -15,3 +15,4 @@ decision is not deleted: a new line says "replaces #N".
 | 7 | 2026-11-25 | 3 | engine: Godot 4.7.2 (windows), keyboard + gamepad | — | user | user chose the first option (Godot 4.7.2) |
 | 8 | 2026-11-25 | 4 | platforms: PC (Windows), keyboard + gamepad | — | user | user answered PC in the idea interview |
 | 9 | 2026-11-25 | 4 | user saw the project running | — | user | agent ran the game headless and captured frames; user wants to open it |
+| 10 | 2026-11-25 | 5 | asset strategy (agreed): mechanics by generate_image (hero, camel, enemies, key/gear), environment Kenney 2D (user), UI procedural, no 3D. | — | user | user chose 'Себе + Kenney (Рекомендовано)' |
