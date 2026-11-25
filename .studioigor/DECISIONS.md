@@ -10,3 +10,6 @@ decision is not deleted: a new line says "replaces #N".
 | 2 | 2026-11-25 | 1 | pitch card approved: Clockwork Palace, 2D metroidvania demo, one large level | — | user | user picked Approve |
 | 3 | 2026-11-25 | 2 | hooks: surgical rewind + trophy mechanisms | — | user | user selected G01 and G02 |
 | 4 | 2026-11-25 | 2 | style R1: no single direction; mix of brass-dust (craft, clockwork, warm light) + sand-silhouette (bleached haze, huge landscape) + ruin contrast from two-halves | — | user | 12 likes spread over brass-dust (6), sand-silhouette (4), ruin interior, Persian ornament; no dislikes, no comments |
+| 5 | 2026-11-25 | 2 | style locked: 'Bleached brass at dusk' - bleached sand + umber, brass-only saturation, hard dusk shafts, ornament bands, huge palace | — | user | user chose the mix and pressed lock on the board |
+| 6 | 2026-11-25 | 3 | platforms: PC (Windows), keyboard + gamepad | — | user | user answered PC in the idea interview |
+| 7 | 2026-11-25 | 3 | engine: Godot 4.7.2 (windows), keyboard + gamepad | — | user | user chose the first option (Godot 4.7.2) |
