@@ -19,6 +19,7 @@ for the vertical slice; full — later. Before a mechanic — research research/
 | M10 | Boss: the great clock as a machine puzzle | full | Time is a tool | idea | | one boss for the demo |
 | M11 | Surgical rewind: rewind one object or limb, not the whole world | mvp | Time is a tool | idea | | signature hook |
 | M12 | Trophy mechanisms: a solved enemy yields its mechanism as a tool | full | Enemies are puzzles | idea | | signature hook |
+| M13 | Beat stop: Shift freezes the world 0.7 s; a press on the beat gives 1.4 s and refunds the charge | mvp | Time is a tool | playtest | | easy to press, hard to master; secrets behind perfect stops |
 
 ## Game designer ideas
 <!-- references/gamedesigner.md. Statuses: proposed → approved → M## | rejected (why) | deferred.
@@ -101,6 +102,14 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 ### M01 — Movement
 - controls: keyboard + gamepad, coyote time, jump buffer, ledge grab
 - research: (movement in phase 6 mechanics, M01)
+
+### M13 — Beat stop (playtest build)
+- hypothesis: one button, one readable beat; mastery is pressing exactly on the notch — pillar: Time is a tool
+- controls: Shift; the hand on the dial passes the notch every 1.2 s
+- rules: freeze world 0.7 s, 3 charges, refill at checkpoints; press within ±0.07 s of the beat -> 1.4 s and the charge is refunded
+- frozen: pendulums, bridge collapse, the beat itself; the hero moves normally
+- acceptance: a player who saw the dial presses on the beat within 10 tries; a perfect stop is felt as "ИДЕАЛЬНО"
+- open: sound cue for the beat, a secret only reachable with a perfect stop
 
 ## Changelog
 | date | what | why |
