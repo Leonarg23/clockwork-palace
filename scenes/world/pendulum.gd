@@ -8,6 +8,7 @@ var period := 1.2
 var arc := 1.1
 var phase_offset := 0.0
 var frozen := false
+var slow := 1.0
 
 var _t := 0.0
 var _blade: Area2D
@@ -30,6 +31,10 @@ func set_frozen(value: bool) -> void:
 	frozen = value
 
 
+func set_slow(factor: float) -> void:
+	slow = factor
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		hit.emit()
@@ -38,7 +43,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _physics_process(delta: float) -> void:
 	if frozen:
 		return
-	_t += delta
+	_t += delta * slow
 	_update_blade()
 
 

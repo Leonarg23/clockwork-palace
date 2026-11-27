@@ -1,5 +1,5 @@
 # Vertical slice level_01: platforming (M01), world rewind (M02), checkpoints (M08),
-# time stop on the beat (M13), two secret trophy gears (M12).
+# aging platforms, time slow/stop on the beat (M13), a fork with a reward.
 extends Node2D
 
 const PlayerScript := preload("res://scenes/player.gd")
@@ -9,6 +9,7 @@ const CheckpointScript := preload("res://scenes/world/checkpoint.gd")
 const GoalScript := preload("res://scenes/world/goal.gd")
 const PendulumScript := preload("res://scenes/world/pendulum.gd")
 const TrophyScript := preload("res://scenes/world/trophy.gd")
+const PickupScript := preload("res://scenes/world/ability_pickup.gd")
 const BackdropScript := preload("res://scenes/world/backdrop.gd")
 const DialScript := preload("res://scenes/ui/beat_dial.gd")
 
@@ -19,32 +20,37 @@ const HISTORY_FRAMES := 240
 const FALL_Y := 1000.0
 const BEAT_PERIOD := 1.2
 const PERFECT_WINDOW := 0.07
-const FREEZE_NORMAL := 0.7
-const FREEZE_PERFECT := 1.4
-const MAX_STOPS := 3
+
+const START_CHARGES := 2
+const SLOW_TIME := 1.3
+const SLOW_PERFECT := 2.0
+const SLOW_FACTOR := 0.3
+const STOP_TIME := 0.7
+const STOP_PERFECT := 1.4
 const TOTAL_SECRETS := 2
 
 const SOLIDS := [
 	Rect2(0, 680, 760, 80),
 	Rect2(960, 680, 620, 80),
-	Rect2(1770, 680, 900, 80),
+	Rect2(1850, 680, 820, 80),
 	Rect2(2870, 680, 900, 80),
-	Rect2(4190, 680, 1500, 80),
+	Rect2(4190, 680, 1710, 80),
 	Rect2(180, 580, 150, 20),
 	Rect2(400, 500, 130, 20),
 	Rect2(620, 420, 120, 20),
 	Rect2(1020, 560, 160, 20),
 	Rect2(1240, 470, 140, 20),
 	Rect2(1460, 560, 140, 20),
-	Rect2(1900, 550, 180, 20),
-	Rect2(2150, 450, 160, 20),
-	Rect2(2380, 550, 160, 20),
+	Rect2(1950, 550, 180, 20),
+	Rect2(2200, 450, 160, 20),
+	Rect2(2430, 550, 160, 20),
 	Rect2(2950, 560, 170, 20),
 	Rect2(3200, 460, 150, 20),
 	Rect2(3420, 560, 150, 20),
-	Rect2(4400, 590, 100, 20),
-	Rect2(4520, 500, 100, 20),
-	Rect2(4640, 410, 120, 20),
+	Rect2(5260, 590, 100, 20),
+	Rect2(5380, 500, 100, 20),
+	Rect2(5500, 410, 110, 20),
+	Rect2(5620, 320, 120, 20),
 ]
 
 var player: CharacterBody2D
@@ -56,14 +62,16 @@ var _rewind_held := false
 var _rewindables: Array = []
 var _history: Array = []
 var _tiles: Array = []
-var _bridge_timer := -1.0
-var _bridge_index := 0
 
 var _beat_t := 0.0
-var _stops := MAX_STOPS
+var _charges := START_CHARGES
+var _max_charges := START_CHARGES
+var _power_tier := 1
 var _stop_held := false
 var _frozen := false
 var _freeze_left := 0.0
+var _slow_left := 0.0
+var _world_slow := 1.0
 
 var _secrets := 0
 var _done := false
@@ -115,14 +123,9 @@ func _build_level() -> void:
 		add_child(p)
 
 	for i in range(4):
-		var t := TileScript.new()
-		t.setup(Vector2(100, 24))
-		t.position = Vector2(3820 + i * 106, 660)
-		add_child(t)
-		t.origin = t.position
-		_rewindables.append(t)
-		_history.append([])
-		_tiles.append(t)
+		_add_tile(Vector2(3820 + i * 106, 660), Vector2(100, 24))
+	_add_tile(Vector2(860, 660), Vector2(120, 24))
+	_add_tile(Vector2(1715, 660), Vector2(180, 24))
 
 	# the past of the bridge: it stood whole before the palace wound down
 	for i in range(_rewindables.size()):
@@ -137,7 +140,7 @@ func _build_level() -> void:
 	_tiles[3].collapse()
 
 	var cps := [
-		Vector2(280, 640), Vector2(1850, 640), Vector2(2980, 640),
+		Vector2(280, 640), Vector2(1950, 640), Vector2(2980, 640),
 		Vector2(3650, 640), Vector2(4300, 640)
 	]
 	for i in range(cps.size()):
@@ -146,20 +149,22 @@ func _build_level() -> void:
 		add_child(c)
 		c.touched.connect(_on_checkpoint)
 
-	var p1 := PendulumScript.new()
-	p1.position = Vector2(4880, 470)
-	p1.period = 1.0
-	p1.arc = 1.15
-	add_child(p1)
-	p1.hit.connect(_respawn)
+	_add_pendulum(Vector2(4620, 470), 1.2, 1.1, 0.0)
+	_add_pendulum(Vector2(4900, 470), 0.95, 1.15, 0.0)
+	_add_pendulum(Vector2(5080, 470), 1.15, 1.0, 0.3)
+	_add_pendulum(Vector2(5300, 470), 1.1, 1.05, 0.55)
 
-	var p2 := PendulumScript.new()
-	p2.position = Vector2(5120, 470)
-	p2.period = 1.35
-	p2.arc = 1.0
-	p2.phase_offset = 0.4
-	add_child(p2)
-	p2.hit.connect(_respawn)
+	var charge := PickupScript.new()
+	charge.kind = "charge"
+	charge.position = Vector2(5180, 620)
+	add_child(charge)
+	charge.granted.connect(_on_pickup)
+
+	var stop := PickupScript.new()
+	stop.kind = "stop"
+	stop.position = Vector2(5680, 288)
+	add_child(stop)
+	stop.granted.connect(_on_pickup)
 
 	var t1 := TrophyScript.new()
 	t1.position = Vector2(680, 388)
@@ -167,17 +172,39 @@ func _build_level() -> void:
 	t1.collected.connect(_on_trophy)
 
 	var t2 := TrophyScript.new()
-	t2.position = Vector2(4700, 378)
+	t2.position = Vector2(5740, 288)
 	add_child(t2)
 	t2.collected.connect(_on_trophy)
 
 	var g := GoalScript.new()
-	g.position = Vector2(5500, 680)
+	g.position = Vector2(5850, 680)
 	add_child(g)
 	g.reached.connect(_on_goal)
 
-	_add_hint("Мост обрушен.\nTab — откат", Vector2(3580, 520))
-	_add_hint("Shift — стоп времени", Vector2(4760, 600))
+	_add_hint("Мост обрушен.\nTab — откат", Vector2(3560, 520))
+	_add_hint("Shift — замедление", Vector2(4480, 600))
+	_add_hint("Развилка:\nвверх за наградой", Vector2(5240, 560))
+
+
+func _add_tile(at: Vector2, tile_size: Vector2) -> void:
+	var t := TileScript.new()
+	t.setup(tile_size)
+	t.position = at
+	add_child(t)
+	t.origin = t.position
+	_rewindables.append(t)
+	_history.append([])
+	_tiles.append(t)
+
+
+func _add_pendulum(at: Vector2, period: float, arc: float, offset: float) -> void:
+	var p := PendulumScript.new()
+	p.position = at
+	p.period = period
+	p.arc = arc
+	p.phase_offset = offset
+	add_child(p)
+	p.hit.connect(_respawn)
 
 
 func _add_hint(text: String, at: Vector2) -> void:
@@ -222,7 +249,7 @@ func _build_hud() -> void:
 	layer.add_child(_dial)
 
 	_flash_label = Label.new()
-	_flash_label.position = Vector2(540, 120)
+	_flash_label.position = Vector2(520, 120)
 	_flash_label.add_theme_font_size_override("font_size", 28)
 	_flash_label.add_theme_color_override("font_color", Color("#e8c77a"))
 	_flash_label.visible = false
@@ -244,13 +271,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if _done:
 		return
-	_tick_beat(delta)
-	_tick_freeze(delta)
+	_tick_power(delta)
 	_tick_rewind(delta)
 	if not _rewinding:
 		_record_history()
-		if not _frozen:
-			_tick_bridge(delta)
 	_check_fall()
 
 
@@ -259,12 +283,20 @@ func _process(delta: float) -> void:
 		return
 	var phase := fmod(_beat_t, BEAT_PERIOD) / BEAT_PERIOD
 	var dist := minf(phase, 1.0 - phase) * BEAT_PERIOD
-	_dial.call("set_state", phase, dist <= PERFECT_WINDOW, _stops, _frozen)
-	_tint.visible = _frozen
-	var charges := int(ceil(_energy / ENERGY_PER_CHARGE))
+	_dial.call("set_state", phase, dist <= PERFECT_WINDOW, _charges, _max_charges, _frozen)
+	_tint.visible = _frozen or _slow_left > 0.0
+	if _frozen:
+		_tint.color = Color(0.45, 0.7, 0.62, 0.1)
+	elif _slow_left > 0.0:
+		_tint.color = Color(0.35, 0.55, 0.75, 0.08)
+	var power := "замедление" if _power_tier == 1 else "стоп времени"
 	var line_one := "A/D — идти   Space — прыжок   R — заново"
-	var line_two := "Tab — откат %s   Shift — стоп %s   Секреты: %d/%d" % [
-		_pips(charges, 3), _pips(_stops, MAX_STOPS), _secrets, TOTAL_SECRETS
+	var line_two := "Tab — откат %s   Shift — %s %s   Секреты: %d/%d" % [
+		_pips(int(ceil(_energy / ENERGY_PER_CHARGE)), 3),
+		power,
+		_pips(_charges, _max_charges),
+		_secrets,
+		TOTAL_SECRETS
 	]
 	_hud.text = line_one + "\n" + line_two
 	if _flash_t > 0.0:
@@ -289,11 +321,21 @@ func _flash(text: String) -> void:
 	_flash_t = 0.7
 
 
-func _tick_beat(delta: float) -> void:
+func _tick_power(delta: float) -> void:
 	var pressed := Input.is_action_pressed("stop")
-	if pressed and not _stop_held and _stops > 0 and not _frozen:
+	if pressed and not _stop_held and _charges > 0 and not _frozen and _slow_left <= 0.0:
 		_do_stop()
 	_stop_held = pressed
+	if _frozen:
+		_freeze_left -= delta
+		if _freeze_left <= 0.0:
+			_frozen = false
+			get_tree().call_group("timed", "set_frozen", false)
+			_apply_tile_freeze()
+	if _slow_left > 0.0:
+		_slow_left = maxf(_slow_left - delta, 0.0)
+		if _slow_left <= 0.0:
+			_set_world_slow(1.0)
 	if not _frozen:
 		_beat_t += delta
 
@@ -302,27 +344,26 @@ func _do_stop() -> void:
 	var phase := fmod(_beat_t, BEAT_PERIOD) / BEAT_PERIOD
 	var dist := minf(phase, 1.0 - phase) * BEAT_PERIOD
 	var perfect := dist <= PERFECT_WINDOW
-	_frozen = true
-	_freeze_left = FREEZE_PERFECT if perfect else FREEZE_NORMAL
-	_stops -= 1
+	_charges -= 1
 	if perfect:
-		_stops = mini(_stops + 1, MAX_STOPS)
-		_flash("ИДЕАЛЬНО")
+		_charges = mini(_charges + 1, _max_charges)
+	if _power_tier == 1:
+		_slow_left = SLOW_PERFECT if perfect else SLOW_TIME
+		_set_world_slow(SLOW_FACTOR)
+		_flash("ИДЕАЛЬНО" if perfect else "ЗАМЕДЛЕНИЕ")
 	else:
-		_flash("СТОП")
-	get_tree().call_group("timed", "set_frozen", true)
-	_apply_tile_freeze()
+		_frozen = true
+		_freeze_left = STOP_PERFECT if perfect else STOP_TIME
+		get_tree().call_group("timed", "set_frozen", true)
+		_apply_tile_freeze()
+		_flash("ИДЕАЛЬНО" if perfect else "СТОП")
 
 
-func _tick_freeze(delta: float) -> void:
-	if not _frozen:
-		return
-	_freeze_left -= delta
-	if _freeze_left > 0.0:
-		return
-	_frozen = false
-	get_tree().call_group("timed", "set_frozen", false)
-	_apply_tile_freeze()
+func _set_world_slow(factor: float) -> void:
+	_world_slow = factor
+	get_tree().call_group("timed", "set_slow", factor)
+	for t in _tiles:
+		t.slow = factor
 
 
 func _apply_tile_freeze() -> void:
@@ -345,6 +386,7 @@ func _tick_rewind(delta: float) -> void:
 	var pressed := Input.is_action_pressed("rewind")
 	if pressed and not _rewind_held and _energy > 0.0 and _has_history():
 		_rewinding = true
+		_seed_tile_paths()
 		_apply_tile_freeze()
 	_rewind_held = pressed
 	if not _rewinding:
@@ -363,17 +405,25 @@ func _tick_rewind(delta: float) -> void:
 				_rewindables[i].global_position = arr[arr.size() - 1]
 
 
+func _seed_tile_paths() -> void:
+	for i in range(_tiles.size()):
+		var t: Node = _tiles[i]
+		if not t.fallen:
+			continue
+		var arr: Array = _history[i]
+		arr.clear()
+		var cur: Vector2 = t.global_position
+		for k in range(60):
+			var f := float(k) / 59.0
+			arr.append(t.origin.lerp(cur, f))
+
+
 func _stop_rewind() -> void:
 	_rewinding = false
-	var restored := false
 	for t in _tiles:
 		if t.fallen and t.global_position.y < t.origin.y + 300.0:
 			t.restore()
-			restored = true
 	_apply_tile_freeze()
-	if restored:
-		_bridge_timer = 1.6
-		_bridge_index = 0
 
 
 func _has_history() -> bool:
@@ -381,20 +431,6 @@ func _has_history() -> bool:
 		if arr.size() > 1:
 			return true
 	return false
-
-
-func _tick_bridge(delta: float) -> void:
-	if _bridge_timer < 0.0:
-		return
-	_bridge_timer -= delta
-	if _bridge_timer > 0.0:
-		return
-	if _bridge_index < _tiles.size():
-		_tiles[_bridge_index].collapse()
-		_bridge_index += 1
-		_bridge_timer = 0.18
-	else:
-		_bridge_timer = -1.0
 
 
 func _check_fall() -> void:
@@ -407,26 +443,36 @@ func _respawn() -> void:
 	player.global_position = respawn_point
 	player.velocity = Vector2.ZERO
 	_energy = MAX_REWIND
-	_stops = MAX_STOPS
+	_charges = _max_charges
 	_frozen = false
 	_freeze_left = 0.0
+	_slow_left = 0.0
+	_set_world_slow(1.0)
 	get_tree().call_group("timed", "set_frozen", false)
 	for t in _tiles:
 		t.restore()
-	_bridge_timer = 3.0
-	_bridge_index = 0
 	_apply_tile_freeze()
 
 
 func _on_checkpoint(at: Vector2) -> void:
 	respawn_point = at + Vector2(0, -20)
 	_energy = MAX_REWIND
-	_stops = MAX_STOPS
+	_charges = _max_charges
 
 
 func _on_trophy() -> void:
 	_secrets += 1
 	_flash("СЕКРЕТ %d/%d" % [_secrets, TOTAL_SECRETS])
+
+
+func _on_pickup(kind: String) -> void:
+	if kind == "charge":
+		_max_charges += 1
+		_charges = _max_charges
+		_flash("+1 ЗАРЯД")
+	else:
+		_power_tier = 2
+		_flash("ПОЛНЫЙ СТОП")
 
 
 func _on_goal() -> void:

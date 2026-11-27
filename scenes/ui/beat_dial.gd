@@ -3,14 +3,16 @@ extends Control
 
 var _phase := 0.0
 var _perfect := false
-var _stops := 3
+var _charges := 2
+var _max_charges := 2
 var _frozen := false
 
 
-func set_state(phase: float, perfect: bool, stops: int, frozen: bool) -> void:
+func set_state(phase: float, perfect: bool, charges: int, max_charges: int, frozen: bool) -> void:
 	_phase = phase
 	_perfect = perfect
-	_stops = stops
+	_charges = charges
+	_max_charges = max_charges
 	_frozen = frozen
 	queue_redraw()
 
@@ -26,6 +28,6 @@ func _draw() -> void:
 	var hand_col := Color("#8fd0c8") if _frozen else Color("#e8c77a")
 	draw_line(c, c + Vector2(cos(ang), sin(ang)) * 28, hand_col, 3)
 	draw_circle(c, 4, Color("#d8c39b"))
-	for i in range(3):
-		var col := Color("#e8c77a") if i < _stops else Color("#4a3828")
+	for i in range(_max_charges):
+		var col := Color("#e8c77a") if i < _charges else Color("#4a3828")
 		draw_circle(Vector2(34 + i * 14, 88), 4, col)
