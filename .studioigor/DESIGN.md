@@ -103,11 +103,12 @@ Do not propose rejected ideas again. Do not implement unapproved ones. -->
 - controls: keyboard + gamepad, coyote time, jump buffer, ledge grab
 - research: (movement in phase 6 mechanics, M01)
 
-### M13 — Beat stop (playtest build)
+### M13 — Beat power (slow -> stop)
 - hypothesis: one button, one readable beat; mastery is pressing exactly on the notch — pillar: Time is a tool
 - controls: Shift; the hand on the dial passes the notch every 1.2 s
-- rules: freeze world 0.7 s, 3 charges, refill at checkpoints; press within ±0.07 s of the beat -> 1.4 s and the charge is refunded
-- frozen: pendulums, bridge collapse, the beat itself; the hero moves normally
+- tiers: 1 — slow the world to 0.3x for 1.3 s; 2 — full stop for 0.7 s (unlocked at the fork reward)
+- charges: start 2, checkpoint refills to the cap, a pickup raises the cap to 3; a perfect press (within ±0.07 s of the beat) extends the effect and refunds the charge
+- frozen: pendulums, bridge collapse, aging platforms; the hero moves normally
 - acceptance: a player who saw the dial presses on the beat within 10 tries; a perfect stop is felt as "ИДЕАЛЬНО"
 - open: sound cue for the beat, a secret only reachable with a perfect stop
 
