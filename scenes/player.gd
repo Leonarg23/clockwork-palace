@@ -27,7 +27,7 @@ func _ready() -> void:
 	cam.position = Vector2(0, -80)
 	cam.limit_left = 0
 	cam.limit_top = 0
-	cam.limit_right = 5200
+	cam.limit_right = 6000
 	cam.limit_bottom = 720
 	cam.position_smoothing_enabled = true
 	cam.position_smoothing_speed = 9.0
@@ -72,7 +72,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-13, -23, 26, 46), Color("#1a1009"))
-	draw_rect(Rect2(-13 + (13.0 - 13.0 * _facing), -23, 6, 46), Color("#c99a4e"))
-	draw_rect(Rect2(-9, -33, 18, 10), Color("#1a1009"))
-	draw_rect(Rect2(-3 + 5.0 * _facing, -29, 4, 3), Color("#d8c39b"))
+	var coat := Color("#1a1009")
+	var brass := Color("#c99a4e")
+	draw_rect(Rect2(-13, -23, 26, 46), coat)
+	draw_rect(Rect2(-13, -12, 26, 3), brass.darkened(0.45))
+	var bx := -8.0 * _facing
+	draw_rect(Rect2(bx - 4, -19, 8, 5), Color("#8a3b2e"))
+	draw_rect(Rect2(bx - 5, -5, 10, 6), brass)
+	draw_rect(Rect2(-9, -34, 18, 12), coat)
+	draw_rect(Rect2(-4 + 5.0 * _facing, -29, 5, 3), Color("#d8c39b"))

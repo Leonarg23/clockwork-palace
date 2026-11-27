@@ -28,6 +28,10 @@ func collapse() -> void:
 		_cs.set_deferred("disabled", true)
 
 
+func can_record() -> bool:
+	return not fallen
+
+
 func restore() -> void:
 	fallen = false
 	frozen = false
