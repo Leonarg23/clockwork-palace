@@ -23,3 +23,12 @@ One session — one section. The user's feedback — verbatim. The first questio
   4. Bridge restore is animated: at rewind start the tiles get a 60-frame path from their fallen spot up to the origin, plus a brass flash on lock.
   5. Fork: slow gauntlet (1 charge) -> hard pair -> optional climb with the stop upgrade and a secret.
 
+## PT-03 — 2026-11-28 — slice v3 (charges, tiers, aging)
+- build: 8e8c3a8 · run: `godot --path .`
+- what we tried: aging platforms, slow/stop tiers, charge caps, fork.
+- feedback (verbatim): "Теперь уже вырисовываются механики, и лучше работает всё. Смущает, что плиты стареют, только когда на них ступает игрок. Как передать билд для теста."
+- conclusions -> actions:
+  1. Aging no longer waits for a step: a platform arms when the hero is within its trigger radius, then falls on its own timer (bridge 2.4 s, pit platforms 2.2 s). Stepping on it also arms it.
+  2. Export a Windows build and hand it over as a zip with a controls README.
+
+

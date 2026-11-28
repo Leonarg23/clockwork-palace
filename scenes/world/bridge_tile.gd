@@ -1,8 +1,6 @@
 # M02 — an aging platform: cracks, shakes, falls. Rewinding time brings it back up.
 extends StaticBody2D
 
-const AGE_TIME := 1.8
-
 var size := Vector2(100, 24)
 var origin := Vector2.ZERO
 var fallen := false
@@ -10,6 +8,10 @@ var frozen := false
 var slow := 1.0
 var age := 0.0
 var aging := false
+var age_time := 1.8
+var trigger_radius := 260.0
+
+var _armed := false
 
 var _cs: CollisionShape2D
 var _vel := 0.0
@@ -42,6 +44,7 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and not fallen and not _rising:
+		_armed = true
 		aging = true
 
 
@@ -65,6 +68,7 @@ func restore() -> void:
 	age = 0.0
 	frozen = false
 	_vel = 0.0
+	_armed = false
 	if global_position.distance_to(origin) < 4.0:
 		global_position = origin
 		if _cs:
@@ -99,8 +103,13 @@ func _physics_process(delta: float) -> void:
 		return
 	if frozen or fallen:
 		return
+	if not _armed and not _rising:
+		var p := get_tree().get_first_node_in_group("player") as Node2D
+		if p and absf(p.global_position.x - global_position.x) < trigger_radius:
+			_armed = true
+			aging = true
 	if aging and age < 1.0:
-		age = minf(age + delta * slow / AGE_TIME, 1.0)
+		age = minf(age + delta * slow / age_time, 1.0)
 		queue_redraw()
 		if age >= 1.0:
 			collapse()

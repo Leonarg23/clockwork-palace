@@ -123,9 +123,9 @@ func _build_level() -> void:
 		add_child(p)
 
 	for i in range(4):
-		_add_tile(Vector2(3820 + i * 106, 660), Vector2(100, 24))
-	_add_tile(Vector2(860, 660), Vector2(120, 24))
-	_add_tile(Vector2(1715, 660), Vector2(180, 24))
+		_add_tile(Vector2(3820 + i * 106, 660), Vector2(100, 24), 2.4, 300.0)
+	_add_tile(Vector2(860, 660), Vector2(120, 24), 2.2, 220.0)
+	_add_tile(Vector2(1715, 660), Vector2(180, 24), 2.2, 240.0)
 
 	# the past of the bridge: it stood whole before the palace wound down
 	for i in range(_rewindables.size()):
@@ -186,12 +186,14 @@ func _build_level() -> void:
 	_add_hint("Развилка:\nвверх за наградой", Vector2(5240, 560))
 
 
-func _add_tile(at: Vector2, tile_size: Vector2) -> void:
+func _add_tile(at: Vector2, tile_size: Vector2, age_time: float, radius: float) -> void:
 	var t := TileScript.new()
 	t.setup(tile_size)
 	t.position = at
 	add_child(t)
 	t.origin = t.position
+	t.age_time = age_time
+	t.trigger_radius = radius
 	_rewindables.append(t)
 	_history.append([])
 	_tiles.append(t)
