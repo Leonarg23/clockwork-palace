@@ -12,6 +12,9 @@ const TrophyScript := preload("res://scenes/world/trophy.gd")
 const PickupScript := preload("res://scenes/world/ability_pickup.gd")
 const BackdropScript := preload("res://scenes/world/backdrop.gd")
 const DialScript := preload("res://scenes/ui/beat_dial.gd")
+const AbilityScript := preload("res://scenes/systems/beat_ability.gd")
+const CueScript := preload("res://scenes/ui/ability_cue.gd")
+const ToneScript := preload("res://scenes/systems/proc_tone.gd")
 
 const MAX_REWIND := 2.25
 const ENERGY_PER_CHARGE := 0.75
@@ -67,7 +70,9 @@ var _beat_t := 0.0
 var _charges := START_CHARGES
 var _max_charges := START_CHARGES
 var _power_tier := 1
-var _stop_held := false
+var _ability: Node
+var _cue: Control
+var _tone: AudioStreamPlayer
 var _frozen := false
 var _freeze_left := 0.0
 var _slow_left := 0.0
@@ -80,27 +85,22 @@ var _end_label: Label
 var _flash_label: Label
 var _flash_t := 0.0
 var _dial: Control
+var _layer: CanvasLayer
 var _tint: ColorRect
 
 
 func _ready() -> void:
-	_register_inputs()
 	_add_parallax()
 	_build_level()
 	_spawn_player()
 	_build_hud()
-
-
-func _register_inputs() -> void:
-	var actions: Array = ["move_left", "move_right", "jump", "rewind", "stop", "restart"]
-	var keys: Array = [KEY_A, KEY_D, KEY_SPACE, KEY_TAB, KEY_SHIFT, KEY_R]
-	for i in range(actions.size()):
-		var action_name: String = actions[i]
-		if not InputMap.has_action(action_name):
-			InputMap.add_action(action_name)
-		var e := InputEventKey.new()
-		e.keycode = keys[i]
-		InputMap.action_add_event(action_name, e)
+	_ability = AbilityScript.new()
+	add_child(_ability)
+	_ability.pressed.connect(_on_ability_pressed)
+	_ability.blocked.connect(_on_ability_blocked)
+	_tone = AudioStreamPlayer.new()
+	_tone.volume_db = -16.0
+	add_child(_tone)
 
 
 func _add_parallax() -> void:
@@ -226,8 +226,8 @@ func _spawn_player() -> void:
 
 
 func _build_hud() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
+	_layer = CanvasLayer.new()
+	add_child(_layer)
 
 	_tint = ColorRect.new()
 	_tint.color = Color(0.45, 0.7, 0.62, 0.1)
@@ -235,34 +235,38 @@ func _build_hud() -> void:
 	_tint.size = Vector2(1280, 720)
 	_tint.visible = false
 	_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_tint)
+	_layer.add_child(_tint)
 
 	_hud = Label.new()
 	_hud.position = Vector2(20, 14)
 	_hud.add_theme_font_size_override("font_size", 16)
 	_hud.add_theme_color_override("font_color", Color("#d8c39b"))
-	layer.add_child(_hud)
+	_layer.add_child(_hud)
 
 	_dial = DialScript.new()
 	_dial.position = Vector2(592, 8)
 	_dial.custom_minimum_size = Vector2(96, 96)
 	_dial.size = Vector2(96, 96)
 	_dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_dial)
+	_layer.add_child(_dial)
+
+	_cue = CueScript.new()
+	_cue.position = Vector2(700, 8)
+	_layer.add_child(_cue)
 
 	_flash_label = Label.new()
 	_flash_label.position = Vector2(520, 120)
 	_flash_label.add_theme_font_size_override("font_size", 28)
 	_flash_label.add_theme_color_override("font_color", Color("#e8c77a"))
 	_flash_label.visible = false
-	layer.add_child(_flash_label)
+	_layer.add_child(_flash_label)
 
 	_end_label = Label.new()
 	_end_label.position = Vector2(400, 220)
 	_end_label.add_theme_font_size_override("font_size", 40)
 	_end_label.add_theme_color_override("font_color", Color("#e8c77a"))
 	_end_label.visible = false
-	layer.add_child(_end_label)
+	_layer.add_child(_end_label)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -286,14 +290,15 @@ func _process(delta: float) -> void:
 	var phase := fmod(_beat_t, BEAT_PERIOD) / BEAT_PERIOD
 	var dist := minf(phase, 1.0 - phase) * BEAT_PERIOD
 	_dial.call("set_state", phase, dist <= PERFECT_WINDOW, _charges, _max_charges, _frozen)
+	_dial.call("set_cooldown", _ability.cooldown_left, _ability.cooldown)
 	_tint.visible = _frozen or _slow_left > 0.0
 	if _frozen:
 		_tint.color = Color(0.45, 0.7, 0.62, 0.1)
 	elif _slow_left > 0.0:
 		_tint.color = Color(0.35, 0.55, 0.75, 0.08)
 	var power := "замедление" if _power_tier == 1 else "стоп времени"
-	var line_one := "A/D — идти   Space — прыжок   R — заново"
-	var line_two := "Tab — откат %s   Shift — %s %s   Секреты: %d/%d" % [
+	var line_one := "A/D — идти   Space — прыжок   R — заново   Геймпад: X — абилка, LB — откат"
+	var line_two := "Tab — откат %s   R Shift — %s %s   Секреты: %d/%d" % [
 		_pips(int(ceil(_energy / ENERGY_PER_CHARGE)), 3),
 		power,
 		_pips(_charges, _max_charges),
@@ -324,10 +329,7 @@ func _flash(text: String) -> void:
 
 
 func _tick_power(delta: float) -> void:
-	var pressed := Input.is_action_pressed("stop")
-	if pressed and not _stop_held and _charges > 0 and not _frozen and _slow_left <= 0.0:
-		_do_stop()
-	_stop_held = pressed
+	_ability.tick(delta, _beat_t)
 	if _frozen:
 		_freeze_left -= delta
 		if _freeze_left <= 0.0:
@@ -342,10 +344,38 @@ func _tick_power(delta: float) -> void:
 		_beat_t += delta
 
 
-func _do_stop() -> void:
-	var phase := fmod(_beat_t, BEAT_PERIOD) / BEAT_PERIOD
-	var dist := minf(phase, 1.0 - phase) * BEAT_PERIOD
-	var perfect := dist <= PERFECT_WINDOW
+func _on_ability_pressed(info: Dictionary) -> void:
+	var perfect: bool = info.get("perfect", false)
+	if _charges <= 0:
+		_ability.refund()
+		_cue.show_cue("blocked")
+		_tone.stream = ToneScript.reject()
+		_tone.play()
+		_flash("НЕТ ЗАРЯДА")
+		return
+	if _frozen or _slow_left > 0.0:
+		_ability.refund()
+		_cue.show_cue("blocked")
+		_tone.stream = ToneScript.reject()
+		_tone.play()
+		_flash("УЖЕ АКТИВНО")
+		return
+	_do_stop(perfect)
+	_cue.show_cue("perfect" if perfect else ("stop" if _power_tier == 2 else "press"))
+	_tone.stream = ToneScript.bell() if perfect else ToneScript.tick()
+	_tone.play()
+
+
+func _on_ability_blocked(reason: String, left: float) -> void:
+	if reason != "cooldown":
+		return
+	_cue.show_cue("cooldown", clampf(left / _ability.cooldown, 0.0, 1.0))
+	if left > 0.12:
+		_tone.stream = ToneScript.reject()
+		_tone.play()
+
+
+func _do_stop(perfect: bool) -> void:
 	_charges -= 1
 	if perfect:
 		_charges = mini(_charges + 1, _max_charges)
@@ -446,6 +476,7 @@ func _respawn() -> void:
 	player.velocity = Vector2.ZERO
 	_energy = MAX_REWIND
 	_charges = _max_charges
+	_ability.reset()
 	_frozen = false
 	_freeze_left = 0.0
 	_slow_left = 0.0
@@ -460,6 +491,7 @@ func _on_checkpoint(at: Vector2) -> void:
 	respawn_point = at + Vector2(0, -20)
 	_energy = MAX_REWIND
 	_charges = _max_charges
+	_ability.reset()
 
 
 func _on_trophy() -> void:
@@ -468,6 +500,7 @@ func _on_trophy() -> void:
 
 
 func _on_pickup(kind: String) -> void:
+	_ability.reset()
 	if kind == "charge":
 		_max_charges += 1
 		_charges = _max_charges
