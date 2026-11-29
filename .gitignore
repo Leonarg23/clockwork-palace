@@ -24,3 +24,9 @@
 # <<< studioigor:base
 
 build/
+
+# agent workspace
+.studioigor/
+.claude/
+CLAUDE.md
+.mcp.json
