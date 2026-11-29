@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 Metrics="*res://autoload/metrics.gd"
+Broadcaster="*res://autoload/broadcaster.gd"
 
 [debug]
 

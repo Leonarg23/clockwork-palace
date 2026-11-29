@@ -18,7 +18,7 @@ func _ready() -> void:
 	add_child(sub)
 
 	var hint := Label.new()
-	hint.text = "Space — начать"
+	hint.text = "Space — демо   C / Y — тест концепции"
 	hint.position = Vector2(540, 470)
 	hint.add_theme_font_size_override("font_size", 22)
 	hint.add_theme_color_override("font_color", Color("#d8c39b"))
@@ -27,8 +27,17 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_SPACE or event.keycode == KEY_ENTER:
+		var key := event as InputEventKey
+		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER:
 			get_tree().change_scene_to_file("res://scenes/level_01.tscn")
+		elif key.keycode == KEY_C:
+			get_tree().change_scene_to_file("res://scenes/gyms/concept_gym.tscn")
+	elif event is InputEventJoypadButton and event.pressed:
+		var button := event as InputEventJoypadButton
+		if button.button_index == JOY_BUTTON_A:
+			get_tree().change_scene_to_file("res://scenes/level_01.tscn")
+		elif button.button_index == JOY_BUTTON_Y:
+			get_tree().change_scene_to_file("res://scenes/gyms/concept_gym.tscn")
 
 
 func _draw() -> void:

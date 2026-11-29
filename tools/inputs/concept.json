@@ -1,0 +1,6 @@
+[
+  {"t": 0.6, "action": "move_right", "hold": 2.2},
+  {"t": 1.0, "action": "stop"},
+  {"t": 1.45, "action": "stop"},
+  {"t": 3.5, "action": "choice_one"}
+]

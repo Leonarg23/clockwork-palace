@@ -56,7 +56,7 @@ func _draw() -> void:
 func _color_for(kind: String) -> Color:
 	if kind == "perfect":
 		return Color("#f2d27b")
-	if kind == "blocked":
+	if kind == "blocked" or kind == "active":
 		return Color("#c45545")
 	if kind == "cooldown":
 		return Color("#8a7560")
@@ -70,6 +70,8 @@ func _text_for(kind: String) -> String:
 		return "ИДЕАЛЬНО"
 	if kind == "blocked":
 		return "НЕТ ЗАРЯДА"
+	if kind == "active":
+		return "УЖЕ АКТИВНО"
 	if kind == "cooldown":
 		return "ПЕРЕЗАРЯДКА"
 	if kind == "stop":

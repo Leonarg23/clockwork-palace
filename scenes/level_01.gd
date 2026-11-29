@@ -355,7 +355,7 @@ func _on_ability_pressed(info: Dictionary) -> void:
 		return
 	if _frozen or _slow_left > 0.0:
 		_ability.refund()
-		_cue.show_cue("blocked")
+		_cue.show_cue("active")
 		_tone.stream = ToneScript.reject()
 		_tone.play()
 		_flash("УЖЕ АКТИВНО")

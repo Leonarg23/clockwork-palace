@@ -1,0 +1,156 @@
+{
+  "clips": [
+    {
+      "id": "cor_ticket",
+      "speaker": "Труба",
+      "text": "Верблюд продал билет на прошлый поезд.",
+      "pool": "corridor",
+      "weight": 3,
+      "duration": 3.0,
+      "tone": "hum",
+      "next": "arc_ledger",
+      "next_delay": 3.4
+    },
+    {
+      "id": "cor_shadow",
+      "speaker": "Стена",
+      "text": "Тень опаздывает на два шага.",
+      "pool": "corridor",
+      "weight": 2,
+      "duration": 2.8,
+      "tone": "low"
+    },
+    {
+      "id": "cor_key",
+      "speaker": "Замок",
+      "text": "Ключ хранит тот, кто его потерял.",
+      "pool": "corridor",
+      "weight": 2,
+      "duration": 3.0,
+      "tone": "tick"
+    },
+    {
+      "id": "cor_count",
+      "speaker": "Вентиляция",
+      "text": "Шепот считает до одиннадцати.",
+      "pool": "corridor",
+      "weight": 1,
+      "duration": 2.6,
+      "tone": "hum"
+    },
+    {
+      "id": "bell_early",
+      "speaker": "Колокол",
+      "text": "Удар прозвучит позже, чем звонит.",
+      "pool": "bell",
+      "weight": 3,
+      "duration": 3.1,
+      "tone": "bell"
+    },
+    {
+      "id": "bell_name",
+      "speaker": "Циферблат",
+      "text": "Имя стёрто, след остался.",
+      "pool": "bell",
+      "weight": 2,
+      "duration": 2.9,
+      "tone": "hum"
+    },
+    {
+      "id": "bell_wire",
+      "speaker": "Проволока",
+      "text": "Натяжение помнит удар.",
+      "pool": "bell",
+      "weight": 2,
+      "duration": 2.5,
+      "tone": "tick"
+    },
+    {
+      "id": "bell_dust",
+      "speaker": "Пыль",
+      "text": "Пыль идёт вверх, пока маятник в пути.",
+      "pool": "bell",
+      "weight": 1,
+      "duration": 3.2,
+      "tone": "low"
+    },
+    {
+      "id": "arc_ledger",
+      "speaker": "Журнал",
+      "text": "Девять пустых страниц и одна правда.",
+      "pool": "archive",
+      "weight": 3,
+      "duration": 3.0,
+      "tone": "hum"
+    },
+    {
+      "id": "arc_camel",
+      "speaker": "Архив",
+      "text": "Обманщик вернулся за своей тенью.",
+      "pool": "archive",
+      "weight": 2,
+      "duration": 3.1,
+      "tone": "low"
+    },
+    {
+      "id": "bell_answer",
+      "speaker": "Колокол",
+      "text": "Слушай паузу.",
+      "pool": "branch",
+      "weight": 1,
+      "duration": 2.4,
+      "tone": "bell"
+    },
+    {
+      "id": "bell_silence",
+      "speaker": "Пауза",
+      "text": "Она длится дольше удара.",
+      "pool": "branch",
+      "weight": 1,
+      "duration": 2.6,
+      "tone": "low"
+    },
+    {
+      "id": "camel_deal",
+      "speaker": "Верблюд",
+      "text": "Сделка принята. Эхо ушло первым.",
+      "pool": "branch",
+      "weight": 1,
+      "duration": 3.2,
+      "tone": "reject"
+    },
+    {
+      "id": "camel_shadow",
+      "speaker": "Тень",
+      "text": "Она смеётся раньше хозяина.",
+      "pool": "branch",
+      "weight": 1,
+      "duration": 2.8,
+      "tone": "tick"
+    }
+  ],
+  "events": [
+    {
+      "id": "e_bell",
+      "pool": "bell",
+      "prompt": "Колокол ждёт ответа",
+      "min_gap": 10.0,
+      "max_gap": 16.0,
+      "choices": [
+        {"label": "Слушать паузу", "next": "bell_answer"},
+        {"label": "Пройти мимо", "next": "bell_silence"}
+      ]
+    },
+    {
+      "id": "e_camel",
+      "pool": "corridor",
+      "prompt": "Голос предлагает сделку",
+      "min_gap": 12.0,
+      "max_gap": 20.0,
+      "choices": [
+        {"label": "Отдать эхо", "next": "camel_deal"},
+        {"label": "Спросить о тени", "next": "camel_shadow"}
+      ]
+    }
+  ]
+}

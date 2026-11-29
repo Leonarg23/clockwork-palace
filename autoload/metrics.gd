@@ -10,4 +10,4 @@ func _process(_delta: float) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {completed: completed, frames: frames}
+	return {"completed": completed, "frames": frames}
